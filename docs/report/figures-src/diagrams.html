@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#fff;color:#0f172a}
+.d{width:1200px;padding:26px 30px;background:#fff}
+.t{font-size:13px;color:#475569}
+.row{display:flex;gap:14px;align-items:stretch}
+.box{border:1.6px solid #94a3b8;border-radius:10px;padding:10px 12px;background:#f8fafc;font-size:14px}
+.impl{border-color:#4f46e5;background:#eef2ff}
+.plan{border-style:dashed;border-color:#94a3b8;background:#fff}
+.ai{border-color:#7c3aed;background:#f5f3ff}
+.ai.plan{background:#fff}
+.h{font-weight:700;font-size:15px;margin-bottom:4px}
+.lay{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin:10px 0}
+.lab{font-weight:700;font-size:14px;color:#1e293b}
+.lab span{display:block;font-weight:400;font-size:12px;color:#64748b}
+.arrow{text-align:center;color:#64748b;font-size:20px;line-height:18px}
+.legend{display:flex;gap:22px;font-size:13px;margin-top:12px;color:#334155}
+.legend i{display:inline-block;width:26px;height:14px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:12px;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7px;background:#fff}
+table.e{border-collapse:collapse;font-size:15px;width:100%}
+table.e td{padding:2px 6px;border-top:1px solid #e2e8f0} table.e tr:first-child td{border-top:0}
+.ent{border:1.6px solid #475569;border-radius:8px;background:#fff;overflow:hidden}
+.ent .n{background:#1e293b;color:#fff;font-weight:700;padding:6px 9px;font-size:16px;display:flex;justify-content:space-between}
+.ent .n small{font-weight:400;color:#cbd5e1;font-size:13px}
+.pk{color:#4f46e5;font-weight:700} .fk{color:#b45309;font-weight:600}
+.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{border:1.6px solid #4f46e5;border-radius:10px;padding:10px;background:#eef2ff;font-size:15px;position:relative}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#4f46e5;color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:6px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.flow .step.ai{border-color:#7c3aed;background:#f5f3ff} .flow .step.ai .num{background:#7c3aed}
+.flow .step.hum{border-color:#059669;background:#ecfdf5} .flow .step.hum .num{background:#059669}
+.note{font-size:14.5px;color:#475569;margin-top:10px}
+</style></head><body>
+
+<!-- Figure: system architecture -->
+<div class="d" id="arch">
+  <div class="lay"><div class="lab">Users<span>Firm roles</span></div>
+    <div class="row"><div class="box impl" style="flex:1;text-align:center"><b>Partner / Admin</b></div><div class="box impl" style="flex:1;text-align:center"><b>Manager</b></div><div class="box impl" style="flex:1;text-align:center"><b>Staff / Article assistant</b></div></div></div>
+  <div class="arrow">▼</div>
+  <div class="lay"><div class="lab">Presentation<span>React SPA (implemented)</span></div>
+    <div class="box impl"><div class="h">React 19 + TypeScript + Vite 7 · Tailwind CSS v4 · shadcn/ui · React Router · Recharts</div>
+      <div class="chips"><span class="chip">AppShell &amp; navigation</span><span class="chip">Dashboard</span><span class="chip">Clients</span><span class="chip">Services &amp; Engagements</span><span class="chip">Tasks &amp; Calendar</span><span class="chip">Documents</span><span class="chip">Doc Intelligence (UI)</span><span class="chip">Invoices</span><span class="chip">AI Assistant (UI)</span><span class="chip">Reports</span><span class="chip">Notifications</span><span class="chip">Settings</span></div>
+      <div class="chips" style="margin-top:6px"><span class="chip" style="border-color:#d97706;background:#fffbeb">src/demo — static demo data + selectors (Phase 1A)</span><span class="chip" style="border-style:dashed">API client + React Query — connect pages to the API (planned)</span></div></div></div>
+  <div class="arrow">▼ <span style="font-size:12px">REST / JSON under /api · JWT bearer authentication (planned)</span></div>
+  <div class="lay"><div class="lab">Application<span>FastAPI · Python (Phase 1B)</span></div>
+    <div class="box impl"><div class="h">Modular FastAPI backend — router → service → repository · Pydantic · SQLAlchemy 2 · Swagger UI at /docs</div>
+      <div class="chips"><span class="chip" style="border-color:#4f46e5;background:#eef2ff">health</span><span class="chip" style="border-color:#4f46e5;background:#eef2ff">client</span><span class="chip" style="border-color:#4f46e5;background:#eef2ff">tasks</span><span class="chip" style="border-color:#4f46e5;background:#eef2ff">dashboard*</span><span class="chip" style="border-style:dashed">auth / user</span><span class="chip" style="border-style:dashed">engagement</span><span class="chip" style="border-style:dashed">compliance generation</span><span class="chip" style="border-style:dashed">calendar*</span><span class="chip" style="border-style:dashed">document</span><span class="chip" style="border-style:dashed">billing</span><span class="chip" style="border-style:dashed">settings</span><span class="chip" style="border-style:dashed">notification</span><span class="chip" style="border-style:dashed">report*</span></div>
+      <div class="note">* read-only aggregators that own no tables · solid chips implemented, dashed chips designed · cross-module side effects via in-process events (planned)</div></div></div>
+  <div class="row" style="margin-left:164px;gap:14px">
+    <div style="flex:1"><div class="arrow">▼</div><div class="box impl"><div class="h">MySQL 8.0 + Alembic migrations</div><div class="t">clients, tasks implemented · 12 further tables designed · each owned by one module</div></div></div>
+    <div style="flex:1"><div class="arrow">▼</div><div class="box plan"><div class="h">Local file storage (planned)</div><div class="t">Uploaded documents behind a storage interface</div></div></div>
+    <div style="flex:1"><div class="arrow">▼</div><div class="box ai plan"><div class="h">AI provider interface (planned)</div><div class="t">Google Gemini API · Mock provider fallback · backend-only key</div></div></div>
+  </div>
+  <div class="legend"><span><i style="background:#eef2ff;border:1.6px solid #4f46e5"></i>Implemented (Phases 1A–1B)</span><span><i style="background:#fff;border:1.6px dashed #94a3b8"></i>Designed, not yet implemented</span><span><i style="background:#f5f3ff;border:1.6px solid #7c3aed"></i>AI capability</span></div>
+</div>
+
+<!-- Figure: ER model -->
+<div class="d" id="er" style="width:940px">
+  <div class="grid4">
+    <div class="ent"><div class="n">users <small>Auth</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td>full_name, email (unique)</td></tr><tr><td>password_hash, role</td></tr><tr><td>designation, active</td></tr></table></div>
+    <div class="ent"><div class="n">clients <small>Client</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td>client_code, name, entity_type</td></tr><tr><td>pan (unique), gstin, state_code</td></tr><tr><td class="fk">relationship_manager_id FK→users</td></tr><tr><td>status</td></tr></table></div>
+    <div class="ent"><div class="n">services <small>Engagement</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td>code, name, category</td></tr><tr><td>default_fee, billing_frequency</td></tr><tr><td>sac_code, gst_rate</td></tr></table></div>
+    <div class="ent"><div class="n">engagements <small>Engagement</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">client_id FK, service_id FK</td></tr><tr><td>financial_year, fee_amount</td></tr><tr><td class="fk">manager_id FK→users</td></tr><tr><td>status · UNIQUE(client, service, FY)</td></tr></table></div>
+    <div class="ent"><div class="n">compliance_types <small>Compliance</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td>code, name, authority</td></tr><tr><td class="fk">service_id FK→services</td></tr><tr><td>frequency, due_day, due_month_offset</td></tr></table></div>
+    <div class="ent"><div class="n">tasks <small>Compliance</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">client_id FK, engagement_id FK?</td></tr><tr><td class="fk">compliance_type_id FK?, assignee_id FK</td></tr><tr><td>compliance_period, status, priority</td></tr><tr><td>due_date, filing_reference</td></tr></table></div>
+    <div class="ent"><div class="n">task_comments <small>Compliance</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">task_id FK, author_id FK</td></tr><tr><td>body, created_at</td></tr></table></div>
+    <div class="ent"><div class="n">documents <small>Document</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">client_id FK, engagement_id FK?, task_id FK?</td></tr><tr><td>category, storage_key, checksum</td></tr><tr><td>verification_status</td></tr><tr><td>ai_status, ai_summary, ai_extracted_data (JSON)</td></tr></table></div>
+    <div class="ent"><div class="n">invoices <small>Billing</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">client_id FK</td></tr><tr><td>invoice_number (unique), status</td></tr><tr><td>subtotal, cgst, sgst, igst, total</td></tr><tr><td>amount_paid, due_date</td></tr></table></div>
+    <div class="ent"><div class="n">invoice_line_items <small>Billing</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">invoice_id FK, engagement_id FK?</td></tr><tr><td>description, sac_code, qty, unit_price, gst_rate</td></tr></table></div>
+    <div class="ent"><div class="n">payments <small>Billing</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">invoice_id FK, recorded_by FK</td></tr><tr><td>amount, payment_date, mode, UTR</td></tr><tr><td>tds_deducted</td></tr></table></div>
+    <div class="ent"><div class="n">notifications <small>Notification</small></div><table class="e"><tr><td class="pk">id PK</td></tr><tr><td class="fk">recipient_id FK→users</td></tr><tr><td>type, title, message</td></tr><tr><td>entity_type, entity_id (reference only)</td></tr><tr><td>dedupe_key, read_at</td></tr></table></div>
+  </div>
+  <div class="note" style="font-size:15.5px;margin-top:14px"><b>Key relationships:</b> users 1─* clients (RM) · clients 1─* engagements *─1 services · services 1─* compliance_types · engagements 1─* tasks *─0..1 compliance_types · tasks 1─* task_comments · clients 1─* documents · clients 1─* invoices 1─* invoice_line_items · invoices 1─* payments · users 1─* notifications. Also: firm_profile (single row) and invoice_sequences (one row per financial year).</div>
+</div>
+
+<!-- Figure: document intelligence flow -->
+<div class="d" id="docflow" style="width:900px">
+  <div class="flow">
+    <div class="step"><span class="num">1</span><b>Upload</b>User selects client, category and file (PDF/PNG/JPG/WEBP ≤ 10 MB). Type and size are validated.</div>
+    <div class="step"><span class="num">2</span><b>Store &amp; record</b>File saved under a UUID name; metadata row created with verification = PENDING and AI status = QUEUED.</div>
+    <div class="step ai"><span class="num">3</span><b>AI extraction (async)</b>Gemini returns document type, summary and category-specific fields as structured JSON. Mock provider if no API key.</div>
+    <div class="step"><span class="num">4</span><b>Cross-check</b>Extracted PAN / GSTIN / name compared with the client record; mismatches stored as flags.</div>
+    <div class="step hum"><span class="num">5</span><b>Human verification</b>Reviewer sees preview, fields, confidence and flags, then marks VERIFIED or REJECTED. AI never auto-approves.</div>
+  </div>
+  <div class="note">Phase 1A implements the user interface for steps 1, 4 and 5 with sample results. Steps 2–4 on the server are designed (PROJECT_STRUCTURE.md §12) and scheduled for Phase 6. Aadhaar is excluded from AI processing by default.</div>
+</div>
+
+<!-- Figure: assistant flow -->
+<div class="d" id="assist" style="width:900px">
+  <div class="flow">
+    <div class="step"><span class="num">1</span><b>Question</b>User asks in plain language, e.g. "Which GSTR-3B returns are overdue?"</div>
+    <div class="step ai"><span class="num">2</span><b>Model + tools</b>Gemini receives the question, firm context and a role-filtered list of read-only tool declarations.</div>
+    <div class="step"><span class="num">3</span><b>Tool execution</b>Backend runs requested tools (list_tasks, list_invoices, …) through each module's service, as the current user.</div>
+    <div class="step ai"><span class="num">4</span><b>Grounded answer</b>Model composes the reply only from tool results (max 4 rounds); references are returned as links.</div>
+    <div class="step hum"><span class="num">5</span><b>User acts</b>Answer shown with record links and a "verify before acting" notice. No data is written by the assistant.</div>
+  </div>
+  <div class="note">Phase 1A implements the chat interface with a rule-based responder over the demo data (steps 1, 5 and a keyword-based stand-in for 2–4). Gemini function calling is designed for Phase 8.</div>
+</div>
+</body></html>
