@@ -1,0 +1,82 @@
+[
+  {
+    "route": "/dashboard",
+    "fcp": 224,
+    "dcl": 121.29999999981374,
+    "load": 124,
+    "transferKB": 506.8271484375,
+    "requests": 24
+  },
+  {
+    "route": "/clients",
+    "fcp": 296,
+    "dcl": 173,
+    "load": 174.20000000018626,
+    "transferKB": 302.6298828125,
+    "requests": 25
+  },
+  {
+    "route": "/clients/2",
+    "fcp": 272,
+    "dcl": 159.79999999981374,
+    "load": 160.29999999981374,
+    "transferKB": 521.7294921875,
+    "requests": 34
+  },
+  {
+    "route": "/tasks",
+    "fcp": 308,
+    "dcl": 161.90000000037253,
+    "load": 162.29999999981374,
+    "transferKB": 429.8544921875,
+    "requests": 29
+  },
+  {
+    "route": "/calendar",
+    "fcp": 252,
+    "dcl": 134.8999999994412,
+    "load": 137.5,
+    "transferKB": 288.888671875,
+    "requests": 14
+  },
+  {
+    "route": "/documents",
+    "fcp": 176,
+    "dcl": 82.09999999962747,
+    "load": 84.5,
+    "transferKB": 426.75390625,
+    "requests": 26
+  },
+  {
+    "route": "/document-intelligence",
+    "fcp": 316,
+    "dcl": 178.29999999981374,
+    "load": 178.79999999981374,
+    "transferKB": 292.1123046875,
+    "requests": 16
+  },
+  {
+    "route": "/invoices",
+    "fcp": 252,
+    "dcl": 131.70000000018626,
+    "load": 132.79999999981374,
+    "transferKB": 508.859375,
+    "requests": 27
+  },
+  {
+    "route": "/assistant",
+    "fcp": 356,
+    "dcl": 172.40000000037253,
+    "load": 175,
+    "transferKB": 297.71875,
+    "requests": 19
+  },
+  {
+    "route": "/reports",
+    "fcp": 344,
+    "dcl": 190.5,
+    "load": 192.09999999962747,
+    "transferKB": 503.96484375,
+    "requests": 23
+  }
+]
