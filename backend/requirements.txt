@@ -1,0 +1,15 @@
+# Runtime
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.9
+pydantic==2.14.4
+email-validator==2.4.0     # enables Pydantic's EmailStr
+PyMySQL==1.2.4
+cryptography==50.0.2       # required by PyMySQL for MySQL 8's caching_sha2_password auth
+alembic==1.20.1
+python-dotenv==1.2.4
+tzdata==2026.6             # IANA timezone data (Asia/Kolkata) on Windows
+
+# Testing
+pytest==9.2.0
+httpx==0.29.0
