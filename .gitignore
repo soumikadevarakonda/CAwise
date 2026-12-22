@@ -1,0 +1,36 @@
+# Dependencies & builds
+node_modules/
+dist/
+dist-ssr/
+target/
+*.tsbuildinfo
+
+# Environment & secrets (keep the .example files)
+.env
+.env.*
+!.env.example
+
+# Uploaded files (backend, Phase 6)
+backend/storage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Backend (Python)
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/scripts/*.local.sql
